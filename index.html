@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulary Test - Grade 6</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #23324d;
+      --muted: #65728a;
+      --paper: #fffaf0;
+      --panel: #ffffff;
+      --line: #d9e4f5;
+      --sky: #48a6ff;
+      --mint: #23c99d;
+      --sun: #ffca3a;
+      --rose: #ff6f91;
+      --grape: #7c5cff;
+      --good: #14966d;
+      --bad: #d93d3d;
+      --shadow: 0 16px 40px rgba(38, 56, 84, .16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      -webkit-user-select: none;
+      user-select: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 202, 58, .34) 0 13%, transparent 14%),
+        radial-gradient(circle at 86% 8%, rgba(72, 166, 255, .23) 0 12%, transparent 13%),
+        linear-gradient(135deg, #f4fcff 0%, #fff8dc 48%, #fff0f4 100%);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 20px 0 44px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 3px solid #153b6d;
+      border-radius: 8px;
+      background: var(--sun);
+      box-shadow: 5px 5px 0 #153b6d;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: #40516d;
+      font-size: 15px;
+    }
+
+    .timer-card {
+      min-width: 190px;
+      padding: 12px 14px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 5px 5px 0 #153b6d;
+      text-align: center;
+    }
+
+    .timer-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .timer {
+      display: block;
+      margin-top: 2px;
+      font-size: 30px;
+      font-weight: 900;
+      color: #153b6d;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+      padding: 28px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.74)),
+        repeating-linear-gradient(45deg, rgba(72,166,255,.16) 0 16px, rgba(35,201,157,.16) 16px 32px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -42px;
+      bottom: -42px;
+      width: 190px;
+      height: 190px;
+      border: 18px solid rgba(255, 111, 145, .48);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: end;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.3vw, 40px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      color: #40516d;
+      line-height: 1.6;
+    }
+
+    .hero-illustration {
+      display: block;
+      width: min(100%, 520px);
+      margin-top: 0;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      box-shadow: 6px 6px 0 rgba(21, 59, 109, .16);
+      object-fit: cover;
+    }
+
+    .student-panel {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 5px 5px 0 rgba(21, 59, 109, .2);
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-weight: 800;
+      color: #294063;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 2px solid #b7c8de;
+      border-radius: 8px;
+      background: #f9fcff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input[readonly] {
+      background: #edf7ff;
+      color: #40516d;
+    }
+
+    input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 4px rgba(72, 166, 255, .18);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      min-height: 86px;
+      padding: 14px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 4px 4px 0 rgba(21, 59, 109, .12);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: #153b6d;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 22px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--mint);
+      color: #073f31;
+      font-weight: 900;
+      box-shadow: 4px 4px 0 #153b6d;
+    }
+
+    .section h3 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .instruction {
+      margin: 4px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .passage {
+      margin: 0 0 18px;
+      padding: 16px;
+      border-left: 6px solid var(--sun);
+      border-radius: 8px;
+      background: #fff7d7;
+      color: #344662;
+      line-height: 1.65;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .question.correct {
+      border-color: rgba(20, 150, 109, .45);
+      background: #effcf8;
+    }
+
+    .question.wrong {
+      border-color: rgba(217, 61, 61, .42);
+      background: #fff2f2;
+    }
+
+    .question-title {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .q-number {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #e8f3ff;
+      color: #153b6d;
+      font-weight: 900;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 2px solid #d7e4f2;
+      border-radius: 8px;
+      background: #fafeff;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      border-color: var(--sky);
+      background: #eef8ff;
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--grape);
+    }
+
+    .option.correct-choice {
+      border-color: var(--good);
+      background: #eafaf4;
+      font-weight: 800;
+    }
+
+    .option.wrong-choice {
+      border-color: var(--bad);
+      background: #ffecec;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    .submitted .feedback {
+      display: block;
+    }
+
+    .actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 18;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+      padding: 14px;
+      border: 2px solid #153b6d;
+      border-radius: 8px 8px 0 0;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 -10px 28px rgba(38, 56, 84, .13);
+    }
+
+    .progress-text {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: #fff;
+      color: #153b6d;
+      box-shadow: 4px 4px 0 #153b6d;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .btn:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0 #153b6d;
+    }
+
+    .btn.primary {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: var(--sun);
+      color: #153b6d;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .result-item {
+      padding: 14px;
+      border-radius: 8px;
+      background: #eef8ff;
+      border: 1px solid #cde6ff;
+    }
+
+    .result-item b {
+      display: block;
+      font-size: 26px;
+      color: #153b6d;
+    }
+
+    .email-note {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 50;
+      width: min(520px, calc(100% - 28px));
+      padding: 14px 16px;
+      border: 2px solid #153b6d;
+      border-radius: 8px;
+      background: #fff2b8;
+      box-shadow: 6px 6px 0 #153b6d;
+      transform: translate(-50%, 140%);
+      transition: transform .22s ease;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 840px) {
+      .topbar,
+      .hero-grid,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .timer-card {
+        width: 100%;
+      }
+
+      .stats,
+      .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .answers {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 18px, 1180px);
+        padding-top: 8px;
+      }
+
+      .hero,
+      .section,
+      .result {
+        padding: 16px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+      }
+
+      .stats,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A+</div>
+        <div>
+          <h1>Vocabulary Test - Grade 6</h1>
+          <p class="subtitle">Topic: Houses and Family - Level A2</p>
+        </div>
+      </div>
+      <div class="timer-card" role="timer" aria-live="polite">
+        <span class="timer-label">Thời gian còn lại</span>
+        <span class="timer" id="timer">20:00</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <img class="hero-illustration" src="assets/house-family-quiz.png" alt="Minh họa chủ đề nhà cửa và gia đình">
+        </div>
+        <form class="student-panel" id="studentForm">
+          <div class="field">
+            <label for="studentName">Họ tên học sinh</label>
+            <input id="studentName" name="studentName" type="text" autocomplete="name" required placeholder="Ví dụ: Nguyễn Minh Anh">
+          </div>
+          <div class="field">
+            <label for="studentClass">Lớp</label>
+            <input id="studentClass" name="studentClass" type="text" required placeholder="Ví dụ: 6A1">
+          </div>
+          <div class="field">
+            <label for="teacherEmail">Email giáo viên</label>
+            <input id="teacherEmail" type="email" value="leminhhieu9899@gmail.com" readonly>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Theo dõi bài làm">
+      <div class="stat"><b id="answeredCount">0</b><span>Câu đã làm</span></div>
+      <div class="stat"><b>40</b><span>Tổng số câu</span></div>
+      <div class="stat"><b id="tabLeaveCount">0</b><span>Lần thoát tab</span></div>
+      <div class="stat"><b id="liveScore">0</b><span>Điểm sau khi nộp</span></div>
+    </section>
+
+    <form id="quizForm" novalidate>
+      <section class="section" id="part1">
+        <div class="section-title">
+          <div class="badge">I</div>
+          <div>
+            <h3>Multiple Choice</h3>
+            <p class="instruction">Choose the best answer A, B, C or D.</p>
+          </div>
+        </div>
+        <div class="question-list" id="part1Questions"></div>
+      </section>
+
+      <section class="section" id="part2">
+        <div class="section-title">
+          <div class="badge">II</div>
+          <div>
+            <h3>Reading 1 - True / False</h3>
+            <p class="instruction">Read the passage and decide whether the statements are True (T) or False (F).</p>
+          </div>
+        </div>
+        <p class="passage">My name is Linh. I live with my parents, my brother and my grandparents in a small townhouse. Our house has three floors. On the first floor, there is a living room, a kitchen and a bathroom. My family often watches TV in the living room after dinner. My mum cooks in the kitchen, and my dad helps her wash the dishes. My bedroom is on the second floor. My brother's bedroom is next to mine. My grandparents' room is also on this floor because they do not like climbing many stairs. On the top floor, there is an attic. We keep old books and toys there. I love my house because it is warm and friendly.</p>
+        <div class="question-list" id="part2Questions"></div>
+      </section>
+
+      <section class="section" id="part3">
+        <div class="section-title">
+          <div class="badge">III</div>
+          <div>
+            <h3>Reading 2 - Multiple Choice</h3>
+            <p class="instruction">Read the passage and choose the best answer A, B, C or D.</p>
+          </div>
+        </div>
+        <p class="passage">Tom lives in a big villa near the beach with his family. His parents are teachers, and they are very busy during the week. Tom has one sister and one cousin, Ben, who often visits them at weekends. The villa has many rooms. There are four bedrooms, two bathrooms, a large kitchen and a beautiful living room. There is also a guest room for Ben. Tom's father parks his car in the garage. Behind the house, there is a small garden where the children play badminton. Tom's grandma and grandpa do not live with them, but they visit the family every Sunday. Tom likes his home because it is comfortable and quiet.</p>
+        <div class="question-list" id="part3Questions"></div>
+      </section>
+
+      <section class="result" id="resultPanel" aria-live="polite">
+        <h3>Kết quả bài làm</h3>
+        <p id="resultSummary"></p>
+        <div class="result-grid">
+          <div class="result-item"><span>Điểm</span><b id="finalScore">0</b></div>
+          <div class="result-item"><span>Số câu đúng</span><b id="correctCount">0</b></div>
+          <div class="result-item"><span>Số câu sai</span><b id="wrongCount">0</b></div>
+          <div class="result-item"><span>Lần thoát tab</span><b id="finalTabLeaves">0</b></div>
+        </div>
+        <p class="email-note">Bấm nút gửi email để mở thư đã điền sẵn kết quả. Học sinh chỉ cần kiểm tra lại và gửi đi.</p>
+        <button class="btn secondary" type="button" id="emailBtn">Gửi email cho giáo viên</button>
+      </section>
+
+      <div class="actions">
+        <div class="progress-text" id="progressText">Hãy hoàn thành 40 câu trước khi nộp bài.</div>
+        <button class="btn" type="button" id="resetBtn">Làm lại</button>
+        <button class="btn primary" type="submit" id="submitBtn">Nộp bài</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+  <script>
+    const TEACHER_EMAIL = "leminhhieu9899@gmail.com";
+    const TOTAL_SECONDS = 45 * 60;
+    const quizData = [
+      { part: 1, text: "My family lives in a small __ on the third floor of a building.", options: { A: "palace", B: "apartment", C: "garage", D: "attic" }, answer: "B" },
+      { part: 1, text: "We keep old books and boxes in the __ under the roof.", options: { A: "attic", B: "kitchen", C: "bathroom", D: "hall" }, answer: "A" },
+      { part: 1, text: "My mother's sister is my __.", options: { A: "uncle", B: "aunt", C: "cousin", D: "daughter" }, answer: "B" },
+      { part: 1, text: "There is a washing machine in the __ of my house. It is under the ground floor.", options: { A: "basement", B: "bedroom", C: "living room", D: "guest room" }, answer: "A" },
+      { part: 1, text: "We brush our teeth and take a shower in the __.", options: { A: "kitchen", B: "bathroom", C: "garage", D: "hall" }, answer: "B" },
+      { part: 1, text: "I sleep in my __ every night.", options: { A: "bedroom", B: "kitchen", C: "basement", D: "palace" }, answer: "A" },
+      { part: 1, text: "Nam is my __. He is my parents' son.", options: { A: "sister", B: "daughter", C: "brother", D: "aunt" }, answer: "C" },
+      { part: 1, text: "The __ are playing football in the garden.", options: { A: "children", B: "parents", C: "grandparents", D: "uncles" }, answer: "A" },
+      { part: 1, text: "My aunt's son is my __.", options: { A: "dad", B: "cousin", C: "grandfather", D: "son" }, answer: "B" },
+      { part: 1, text: "I call my father \"__\" at home.", options: { A: "mum", B: "aunt", C: "dad", D: "grandma" }, answer: "C" },
+      { part: 1, text: "Lan is Mr. Ba's __. She is his little girl.", options: { A: "daughter", B: "son", C: "brother", D: "uncle" }, answer: "A" },
+      { part: 1, text: "My father parks his car in the __.", options: { A: "bedroom", B: "garage", C: "kitchen", D: "bathroom" }, answer: "B" },
+      { part: 1, text: "My __ is my father's mother.", options: { A: "grandpa", B: "grandma", C: "uncle", D: "cousin" }, answer: "B" },
+      { part: 1, text: "My __ is my mother's father.", options: { A: "grandfather", B: "sister", C: "aunt", D: "daughter" }, answer: "A" },
+      { part: 1, text: "I visit my __ every weekend. They are my grandma and grandpa.", options: { A: "parents", B: "children", C: "grandparents", D: "cousins" }, answer: "C" },
+      { part: 1, text: "When guests visit us, they can sleep in the __.", options: { A: "bathroom", B: "guest room", C: "garage", D: "hall" }, answer: "B" },
+      { part: 1, text: "The __ is long and bright. It connects all the rooms.", options: { A: "hall", B: "attic", C: "villa", D: "warehouse" }, answer: "A" },
+      { part: 1, text: "My mum cooks dinner in the __.", options: { A: "kitchen", B: "bathroom", C: "bedroom", D: "garage" }, answer: "A" },
+      { part: 1, text: "My family watches TV together in the __.", options: { A: "living room", B: "basement", C: "attic", D: "warehouse" }, answer: "A" },
+      { part: 1, text: "I call my mother \"__\" at home.", options: { A: "dad", B: "mum", C: "uncle", D: "grandpa" }, answer: "B" },
+      { part: 1, text: "A king and a queen often live in a big __.", options: { A: "apartment", B: "palace", C: "townhouse", D: "garage" }, answer: "B" },
+      { part: 1, text: "My __ are very kind. They are my mum and dad.", options: { A: "parents", B: "cousins", C: "children", D: "grandparents" }, answer: "A" },
+      { part: 1, text: "Mai is my __. She is my parents' daughter.", options: { A: "brother", B: "sister", C: "uncle", D: "son" }, answer: "B" },
+      { part: 1, text: "Mr. Long has a __. His name is Tom, and he is eight years old.", options: { A: "daughter", B: "aunt", C: "son", D: "grandma" }, answer: "C" },
+      { part: 1, text: "Some people in the mountains live in a __. It is built on tall posts.", options: { A: "stilt house", B: "apartment", C: "basement", D: "palace" }, answer: "A" },
+      { part: 1, text: "A __ is a house in a town, often with two or three floors.", options: { A: "townhouse", B: "attic", C: "bathroom", D: "warehouse" }, answer: "A" },
+      { part: 1, text: "My father's brother is my __.", options: { A: "cousin", B: "uncle", C: "sister", D: "daughter" }, answer: "B" },
+      { part: 1, text: "A __ is a large and beautiful house, often with a garden.", options: { A: "villa", B: "hall", C: "garage", D: "bathroom" }, answer: "A" },
+      { part: 1, text: "The company keeps many products in a large __.", options: { A: "guest room", B: "warehouse", C: "bedroom", D: "living room" }, answer: "B" },
+      { part: 1, text: "My grandparents have two __: my mum and my uncle.", options: { A: "children", B: "apartments", C: "garages", D: "bathrooms" }, answer: "A" },
+      { part: 2, text: "Linh lives in an apartment.", options: { T: "True", F: "False" }, answer: "F" },
+      { part: 2, text: "There are three floors in Linh's house.", options: { T: "True", F: "False" }, answer: "T" },
+      { part: 2, text: "Linh's family watches TV in the living room.", options: { T: "True", F: "False" }, answer: "T" },
+      { part: 2, text: "Linh's grandparents' room is in the attic.", options: { T: "True", F: "False" }, answer: "F" },
+      { part: 2, text: "Linh keeps old books and toys in the attic.", options: { T: "True", F: "False" }, answer: "T" },
+      { part: 3, text: "Where does Tom live?", options: { A: "In an apartment", B: "In a villa", C: "In a palace", D: "In a stilt house" }, answer: "B" },
+      { part: 3, text: "What do Tom's parents do?", options: { A: "They are doctors.", B: "They are farmers.", C: "They are teachers.", D: "They are drivers." }, answer: "C" },
+      { part: 3, text: "Who often visits Tom's family at weekends?", options: { A: "His uncle", B: "His cousin", C: "His aunt", D: "His daughter" }, answer: "B" },
+      { part: 3, text: "Where does Tom's father park his car?", options: { A: "In the garage", B: "In the hall", C: "In the attic", D: "In the basement" }, answer: "A" },
+      { part: 3, text: "Why does Tom like his home?", options: { A: "Because it is noisy and small.", B: "Because it is old and dark.", C: "Because it is comfortable and quiet.", D: "Because it is far from the beach." }, answer: "C" }
+    ];
+
+    const partMap = {
+      1: document.getElementById("part1Questions"),
+      2: document.getElementById("part2Questions"),
+      3: document.getElementById("part3Questions")
+    };
+    const quizForm = document.getElementById("quizForm");
+    const studentName = document.getElementById("studentName");
+    const studentClass = document.getElementById("studentClass");
+    const answeredCount = document.getElementById("answeredCount");
+    const progressText = document.getElementById("progressText");
+    const tabLeaveCount = document.getElementById("tabLeaveCount");
+    const finalTabLeaves = document.getElementById("finalTabLeaves");
+    const timerEl = document.getElementById("timer");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const emailBtn = document.getElementById("emailBtn");
+    const resultPanel = document.getElementById("resultPanel");
+    const resultSummary = document.getElementById("resultSummary");
+    const finalScore = document.getElementById("finalScore");
+    const liveScore = document.getElementById("liveScore");
+    const correctCount = document.getElementById("correctCount");
+    const wrongCount = document.getElementById("wrongCount");
+    const toast = document.getElementById("toast");
+
+    let secondsLeft = TOTAL_SECONDS;
+    let tabLeaves = 0;
+    let submitted = false;
+    let latestResult = null;
+    let timerId = null;
+    let toastId = null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderQuestions() {
+      quizData.forEach((question, index) => {
+        const qNumber = index + 1;
+        const localNumber = question.part === 1 ? qNumber : question.part === 2 ? qNumber - 30 : qNumber - 35;
+        const article = document.createElement("article");
+        article.className = "question";
+        article.dataset.index = index;
+        article.innerHTML = `
+          <div class="question-title">
+            <span class="q-number">${localNumber}</span>
+            <strong>${escapeHtml(question.text)}</strong>
+          </div>
+          <div class="answers">
+            ${Object.entries(question.options).map(([key, label]) => `
+              <label class="option" data-value="${key}">
+                <input type="radio" name="q${index}" value="${key}" required>
+                <span><strong>${key}.</strong> ${escapeHtml(label)}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback"></div>
+        `;
+        partMap[question.part].appendChild(article);
+      });
+    }
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function updateProgress() {
+      const answered = new FormData(quizForm);
+      let count = 0;
+      quizData.forEach((_, index) => {
+        if (answered.get(`q${index}`)) count += 1;
+      });
+      answeredCount.textContent = count;
+      progressText.textContent = submitted
+        ? "Bài đã nộp. Có thể xem lại đáp án và gửi email cho giáo viên."
+        : `Đã làm ${count}/40 câu. Hãy kiểm tra kỹ trước khi nộp bài.`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastId);
+      toastId = setTimeout(() => toast.classList.remove("show"), 5500);
+    }
+
+    function startTimer() {
+      timerEl.textContent = formatTime(secondsLeft);
+      timerId = setInterval(() => {
+        if (submitted) {
+          clearInterval(timerId);
+          return;
+        }
+        secondsLeft -= 1;
+        timerEl.textContent = formatTime(Math.max(secondsLeft, 0));
+        if (secondsLeft === 60) {
+          showToast("Còn 1 phút. Hãy hoàn thành và nộp bài.");
+        }
+        if (secondsLeft <= 0) {
+          clearInterval(timerId);
+          showToast("Đã hết 45 phút. Hệ thống tự nộp bài.");
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function selectedAnswer(index) {
+      const checked = quizForm.querySelector(`input[name="q${index}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function gradeQuiz() {
+      let correct = 0;
+      let wrong = 0;
+      const details = [];
+      quizData.forEach((question, index) => {
+        const chosen = selectedAnswer(index);
+        const isCorrect = chosen === question.answer;
+        if (isCorrect) correct += 1;
+        else wrong += 1;
+        details.push({
+          number: index + 1,
+          chosen: chosen || "Chua chon",
+          answer: question.answer,
+          isCorrect
+        });
+      });
+      const score = Math.round((correct / quizData.length) * 100) / 10;
+      return { correct, wrong, score, details };
+    }
+
+    function countAnswered() {
+      let count = 0;
+      quizData.forEach((_, index) => {
+        if (selectedAnswer(index)) count += 1;
+      });
+      return count;
+    }
+
+    function markAnswers(result) {
+      document.body.classList.add("submitted");
+      quizData.forEach((question, index) => {
+        const questionEl = quizForm.querySelector(`.question[data-index="${index}"]`);
+        const chosen = selectedAnswer(index);
+        const feedback = questionEl.querySelector(".feedback");
+        questionEl.classList.toggle("correct", chosen === question.answer);
+        questionEl.classList.toggle("wrong", chosen !== question.answer);
+        questionEl.querySelectorAll(".option").forEach(option => {
+          const value = option.dataset.value;
+          option.classList.toggle("correct-choice", value === question.answer);
+          option.classList.toggle("wrong-choice", value === chosen && chosen !== question.answer);
+        });
+        feedback.textContent = chosen === question.answer
+          ? "Đúng"
+          : `Sai. Đáp án đúng là ${question.answer}.`;
+      });
+    }
+
+    function buildEmailBody(result, autoSubmitted) {
+      const now = new Date();
+      const lines = [
+        "KET QUA BAI VOCABULARY TEST - GRADE 6",
+        "",
+        `Ho ten hoc sinh: ${studentName.value.trim() || "(chua dien)"}`,
+        `Lop: ${studentClass.value.trim() || "(chua dien)"}`,
+        `Thoi gian nop: ${now.toLocaleString("vi-VN")}`,
+        `Hinh thuc nop: ${autoSubmitted ? "Tu dong nop khi het gio" : "Hoc sinh bam nop bai"}`,
+        `Diem: ${result.score}/10`,
+        `So cau dung: ${result.correct}/40`,
+        `So cau sai: ${result.wrong}/40`,
+        `So lan thoat/chuyen tab trong luc lam bai: ${tabLeaves}`,
+        `Thoi gian con lai khi nop: ${formatTime(Math.max(secondsLeft, 0))}`,
+        "",
+        "CHI TIET DAP AN",
+        ...result.details.map(item => `Cau ${item.number}: chon ${item.chosen} | dap an ${item.answer} | ${item.isCorrect ? "Dung" : "Sai"}`)
+      ];
+      return lines.join("\n");
+    }
+
+    function updateEmailLink(autoSubmitted) {
+      const subject = `Ket qua Vocabulary Test Grade 6 - ${studentName.value.trim() || "Hoc sinh"} - ${studentClass.value.trim() || "Lop"}`;
+      const body = buildEmailBody(latestResult, autoSubmitted);
+      emailBtn.onclick = () => {
+        window.location.href = `mailto:${TEACHER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      };
+    }
+
+    function submitQuiz(autoSubmitted = false) {
+      if (submitted) return;
+      if (!studentName.value.trim() || !studentClass.value.trim()) {
+        studentName.reportValidity();
+        studentClass.reportValidity();
+        showToast("Vui lòng điền họ tên và lớp trước khi nộp bài.");
+        return;
+      }
+      const answered = countAnswered();
+      if (!autoSubmitted && answered < quizData.length) {
+        showToast(`Bạn còn ${quizData.length - answered} câu chưa làm. Hãy hoàn thành đủ 40 câu trước khi nộp bài.`);
+        return;
+      }
+      submitted = true;
+      clearInterval(timerId);
+      latestResult = gradeQuiz();
+      markAnswers(latestResult);
+      finalScore.textContent = `${latestResult.score}/10`;
+      liveScore.textContent = latestResult.score;
+      correctCount.textContent = latestResult.correct;
+      wrongCount.textContent = latestResult.wrong;
+      finalTabLeaves.textContent = tabLeaves;
+      resultSummary.textContent = `${studentName.value.trim()} - ${studentClass.value.trim()} đã hoàn thành bài với ${latestResult.correct} câu đúng và ${latestResult.wrong} câu sai.`;
+      resultPanel.classList.add("show");
+      submitBtn.disabled = true;
+      studentName.disabled = true;
+      studentClass.disabled = true;
+      quizForm.querySelectorAll("input[type='radio']").forEach(input => input.disabled = true);
+      updateProgress();
+      updateEmailLink(autoSubmitted);
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(autoSubmitted ? "Đã tự nộp bài vì hết giờ. Hãy gửi email kết quả cho giáo viên." : "Đã nộp bài. Hãy gửi email kết quả cho giáo viên.");
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!submitted && document.visibilityState === "hidden") {
+        tabLeaves += 1;
+        tabLeaveCount.textContent = tabLeaves;
+        finalTabLeaves.textContent = tabLeaves;
+      }
+      if (!submitted && document.visibilityState === "visible" && tabLeaves > 0) {
+        showToast(`Cảnh báo: bạn đã thoát hoặc chuyển tab ${tabLeaves} lần. Số lần này sẽ được ghi vào email gửi giáo viên.`);
+      }
+    });
+
+    window.addEventListener("beforeunload", event => {
+      if (!submitted) {
+        event.preventDefault();
+        event.returnValue = "Bạn đang làm bài. Nếu rời trang, bài làm có thể bị mất.";
+      }
+    });
+
+    ["copy", "cut", "paste", "contextmenu"].forEach(eventName => {
+      document.addEventListener(eventName, event => {
+        event.preventDefault();
+        showToast("Bài làm đã tắt copy, cut, paste và chuột phải.");
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      const key = event.key.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && ["c", "x", "v"].includes(key)) {
+        event.preventDefault();
+        showToast("Không được copy, cut hoặc paste trong khi làm bài.");
+      }
+    });
+
+    quizForm.addEventListener("change", updateProgress);
+    quizForm.addEventListener("submit", event => {
+      event.preventDefault();
+      submitQuiz(false);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("Bạn có chắc muốn làm lại từ đầu không?")) {
+        window.location.reload();
+      }
+    });
+
+    renderQuestions();
+    updateProgress();
+    startTimer();
+  </script>
+</body>
+</html>
